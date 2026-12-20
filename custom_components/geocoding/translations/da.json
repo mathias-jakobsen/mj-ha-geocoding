@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opsæt Geocoding",
+        "description": "Konfigurér OpenStreetMap Nominatim geocoding-tjenesten.",
+        "data": {
+          "default_proximity_threshold_km": "Standard nærhedstærskel",
+          "timeout_seconds": "Forespørgselstimeout",
+          "max_cache_entries": "Maks. antal cachede adresser"
+        }
+      },
+      "reconfigure": {
+        "title": "Genkonfigurér Geocoding",
+        "description": "Opdatér indstillinger for OpenStreetMap Nominatim geocoding-tjenesten.",
+        "data": {
+          "default_proximity_threshold_km": "Standard nærhedstærskel",
+          "timeout_seconds": "Forespørgselstimeout",
+          "max_cache_entries": "Maks. antal cachede adresser"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke forbinde til OpenStreetMap Nominatim. Tjek netværksforbindelsen og prøv igen."
+    },
+    "abort": {
+      "already_configured": "Geocoding er allerede konfigureret.",
+      "reconfigure_successful": "Geocoding blev genkonfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Geocoding",
+        "data": {
+          "default_proximity_threshold_km": "Standard nærhedstærskel",
+          "timeout_seconds": "Forespørgselstimeout",
+          "max_cache_entries": "Maks. antal cachede adresser"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_proximity_threshold": {
+      "message": "Nærhedstærsklen skal være større end nul."
+    },
+    "reference_entity_not_found": {
+      "message": "Referenceentiteten {entity_id} blev ikke fundet."
+    }
+  },
+  "services": {
+    "get_coordinates": {
+      "name": "Hent koordinater",
+      "description": "Konverterer en adresse til GPS-koordinater og beregner afstanden til en referenceposition eller entitet.",
+      "fields": {
+        "address": {
+          "name": "Adresse",
+          "description": "Gadeadresse eller lokationstekst der skal slås op."
+        },
+        "reference_entity": {
+          "name": "Referenceentitet",
+          "description": "Valgfri person- eller enhedsentitet at beregne afstand fra."
+        },
+        "latitude": {
+          "name": "Reference-breddegrad",
+          "description": "Valgfri breddegrad at beregne afstand fra, hvis ingen entitet er angivet."
+        },
+        "longitude": {
+          "name": "Reference-længdegrad",
+          "description": "Valgfri længdegrad at beregne afstand fra, hvis ingen entitet er angivet."
+        },
+        "proximity_threshold_km": {
+          "name": "Nærhedstærskel",
+          "description": "Maksimal afstand i kilometer for at betragte lokationen som tæt på."
+        }
+      }
+    }
+  }
+}

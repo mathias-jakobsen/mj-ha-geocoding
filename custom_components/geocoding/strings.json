@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Geocoding",
+        "description": "Configure the OpenStreetMap Nominatim geocoding service.",
+        "data": {
+          "default_proximity_threshold_km": "Default proximity threshold",
+          "timeout_seconds": "Request timeout",
+          "max_cache_entries": "Maximum cached addresses"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Geocoding",
+        "description": "Update settings for the OpenStreetMap Nominatim geocoding service.",
+        "data": {
+          "default_proximity_threshold_km": "Default proximity threshold",
+          "timeout_seconds": "Request timeout",
+          "max_cache_entries": "Maximum cached addresses"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to OpenStreetMap Nominatim. Check network access and try again."
+    },
+    "abort": {
+      "already_configured": "Geocoding is already configured.",
+      "reconfigure_successful": "Geocoding was reconfigured successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Geocoding options",
+        "data": {
+          "default_proximity_threshold_km": "Default proximity threshold",
+          "timeout_seconds": "Request timeout",
+          "max_cache_entries": "Maximum cached addresses"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_proximity_threshold": {
+      "message": "Proximity threshold must be greater than zero."
+    },
+    "reference_entity_not_found": {
+      "message": "Reference entity {entity_id} was not found."
+    }
+  },
+  "services": {
+    "get_coordinates": {
+      "name": "Get coordinates",
+      "description": "Converts a street address into GPS coordinates and calculates distance to a reference position or entity.",
+      "fields": {
+        "address": {
+          "name": "Address",
+          "description": "Street address or location text to resolve."
+        },
+        "reference_entity": {
+          "name": "Reference entity",
+          "description": "Optional device tracker or person entity to calculate distance from."
+        },
+        "latitude": {
+          "name": "Reference latitude",
+          "description": "Optional latitude to calculate distance from if entity is not provided."
+        },
+        "longitude": {
+          "name": "Reference longitude",
+          "description": "Optional longitude to calculate distance from if entity is not provided."
+        },
+        "proximity_threshold_km": {
+          "name": "Proximity threshold",
+          "description": "Maximum distance in kilometers to consider the location nearby."
+        }
+      }
+    }
+  }
+}

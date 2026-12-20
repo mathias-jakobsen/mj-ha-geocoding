@@ -1,0 +1,56 @@
+get_coordinates:
+  name: Get coordinates
+  description: Converts a street address into GPS coordinates and calculates distance to a reference position or entity.
+  fields:
+    address:
+      name: Address
+      description: Street address or location text to resolve.
+      required: true
+      example: "Rådhuspladsen 1, 1550 København, Denmark"
+      selector:
+        text: {}
+    reference_entity:
+      name: Reference entity
+      description: Optional device tracker or person entity to calculate distance from.
+      required: false
+      example: "person.alex"
+      selector:
+        entity:
+          domain:
+            - device_tracker
+            - person
+    latitude:
+      name: Reference latitude
+      description: Optional latitude to calculate distance from if entity is not provided.
+      required: false
+      example: 55.6761
+      selector:
+        number:
+          min: -90.0
+          max: 90.0
+          mode: box
+          step: any
+    longitude:
+      name: Reference longitude
+      description: Optional longitude to calculate distance from if entity is not provided.
+      required: false
+      example: 12.5683
+      selector:
+        number:
+          min: -180.0
+          max: 180.0
+          mode: box
+          step: any
+    proximity_threshold_km:
+      name: Proximity threshold
+      description: Maximum distance in kilometers to consider the location nearby (defaults to 0.5 km).
+      required: false
+      default: 0.5
+      example: 0.5
+      selector:
+        number:
+          min: 0.1
+          max: 50.0
+          step: 0.1
+          unit_of_measurement: km
+          mode: box

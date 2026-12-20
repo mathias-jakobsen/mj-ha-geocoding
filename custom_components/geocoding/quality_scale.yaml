@@ -1,0 +1,101 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: exempt
+    comment: On-demand service integration without background polling.
+  brands: done
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage:
+    status: todo
+    comment: Add pytest suite when running inside a Home Assistant test harness.
+  dependency-transparency:
+    status: exempt
+    comment: Zero third-party PyPI dependencies; uses Home Assistant built-in aiohttp and Python standard library.
+  docs-actions: done
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  entity-unique-id:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  has-entity-name:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  reauthentication-flow:
+    status: exempt
+    comment: OpenStreetMap Nominatim requires no authentication.
+  test-coverage:
+    status: todo
+    comment: Add pytest suite when running inside a Home Assistant test harness.
+
+  # Gold
+  devices:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: Cloud geocoding service without local network discovery.
+  discovery-update-info:
+    status: exempt
+    comment: Cloud geocoding service without local network discovery.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: Service integration for OpenStreetMap Nominatim.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  dynamic-devices:
+    status: exempt
+    comment: Service-only integration without devices.
+  entity-category:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  entity-device-class:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  entity-disabled-by-default:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  entity-translations: done
+  exception-translations: done
+  icon-translations:
+    status: exempt
+    comment: Service-only integration without entity platforms.
+  reconfiguration-flow: done
+  repair-issues:
+    status: exempt
+    comment: No repairable external state requiring user intervention.
+  stale-devices:
+    status: exempt
+    comment: Service-only integration without devices.
+
+  # Platinum
+  async-dependency: done
+  inject-websession: done
+  strict-typing: done
