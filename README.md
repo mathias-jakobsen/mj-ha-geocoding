@@ -48,7 +48,17 @@ Configure defaults during setup or update them anytime via **Configure** or **Re
 
 ### `geocoding.get_coordinates`
 
-Looks up an address and returns a response dictionary containing `found`, `latitude`, `longitude`, `display_name`, `distance_km`, `is_nearby`, and `cached`:
+Convert a street address or calendar location into GPS coordinates and optionally calculate its distance to a person, device tracker, or reference point. Requires `response_variable`.
+
+| Parameter | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `address` | Yes | — | Street address or location text to look up. |
+| `reference_entity` | No | — | Optional `person` or `device_tracker` entity used to bias results nearby and calculate distance. |
+| `latitude` | No | — | Optional reference latitude (`-90` to `90`) if `reference_entity` is not provided. |
+| `longitude` | No | — | Optional reference longitude (`-180` to `180`) if `reference_entity` is not provided. |
+| `proximity_threshold_km` | No | Entry default (`0.5 km`) | Maximum distance in km (`0.1`–`50.0`) to mark `is_nearby` as `true`. |
+
+**Response data**: Returns `found`, `latitude`, `longitude`, `display_name`, `distance_km`, `is_nearby`, and `cached`.
 
 ```yaml
 action: geocoding.get_coordinates
