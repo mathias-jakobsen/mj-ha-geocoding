@@ -1,6 +1,10 @@
 {
   "domain": "geocoding",
   "name": "Geocoding",
+  "categories": [
+    "presence_location",
+    "helpers"
+  ],
   "codeowners": ["@mathias-jakobsen"],
   "config_flow": true,
   "documentation": "https://github.com/mathias-jakobsen/mj-ha-geocoding",
