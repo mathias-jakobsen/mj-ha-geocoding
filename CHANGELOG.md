@@ -2,6 +2,11 @@
 
 All notable changes to Geocoding are documented in this file.
 
+## [v2.0.1] - 2026-12-29
+
+### Improved
+- **Home Assistant Marketplace categories and Platinum test coverage:** Added official Home Assistant integration categories (`presence_location`, `helpers`) to `manifest.json`, added offline unit tests covering all Platinum `quality_scale.yaml` rules, and standardized GitHub and service action documentation.
+
 ## [v2.0.0] - 2026-12-20
 
 ### Added

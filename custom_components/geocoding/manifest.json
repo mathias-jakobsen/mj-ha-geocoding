@@ -5,7 +5,9 @@
     "presence_location",
     "helpers"
   ],
-  "codeowners": ["@mathias-jakobsen"],
+  "codeowners": [
+    "@mathias-jakobsen"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/mathias-jakobsen/mj-ha-geocoding",
   "integration_type": "service",
@@ -14,5 +16,5 @@
   "quality_scale": "platinum",
   "requirements": [],
   "single_config_entry": true,
-  "version": "2.0.0"
+  "version": "2.0.1"
 }
